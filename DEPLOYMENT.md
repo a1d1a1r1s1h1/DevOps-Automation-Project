@@ -97,9 +97,15 @@ kubectl describe svc myapp-service                                             #
 curl.exe http://localhost:30002                                                # 📸 returns the AccessLens HTML
 ```
 
-Open http://localhost:30002 in a browser to use AccessLens running in Kubernetes 📸. Docker Desktop publishes NodePort services on `localhost`, so no tunnel is needed.
+Open http://localhost:30002 in a browser to use AccessLens running in Kubernetes 📸. With Docker Desktop's default (kubeadm) cluster, NodePort services are published on `localhost`, so no tunnel is needed.
 
-Optional: to reach the backend in the cluster, run `kubectl expose deployment backend --type=NodePort --port=5000`. Then run `kubectl get svc backend` to find its port (30000 to 32767), and open `http://localhost:<that port>/image`.
+If Docker Desktop runs Kubernetes in **kind** mode, `curl.exe http://localhost:30002` is refused, because kind does not publish NodePorts to the host. The service still works inside the cluster, which you can check with `kubectl run curl --rm -it --image=curlimages/curl --restart=Never -- curl -s http://myapp-service`. To reach it from the browser, forward the port:
+
+```powershell
+kubectl port-forward svc/myapp-service 30002:80     # then open http://localhost:30002
+```
+
+Optional: to reach the backend in the cluster, run `kubectl expose deployment backend --type=NodePort --port=5000`. Then run `kubectl get svc backend` to find its port (30000 to 32767), and open `http://localhost:<that port>/image`. In kind mode, run `kubectl port-forward svc/backend <that port>:5000` first.
 
 ## CI
 
@@ -109,6 +115,6 @@ Optional: to reach the backend in the cluster, run `kubectl expose deployment ba
 
 ```powershell
 kubectl delete deployment backend frontend
-kubectl delete svc myapp-service
+kubectl delete svc myapp-service backend
 # Optionally turn Kubernetes off again in Docker Desktop settings
 ```
