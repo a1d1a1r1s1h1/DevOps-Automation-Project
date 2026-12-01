@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect AWS IAM policies and compare permissions locally.">
+  <title>AccessLens · IAM Policy Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header><div class="bar"><a href="./index.html" class="brand"><span class="mark" aria-hidden="true"></span> AccessLens</a><span class="private">● Local analysis</span></div></header>
+  <main>
+    <div class="intro"><p class="eyebrow">AWS IDENTITY &amp; ACCESS MANAGEMENT</p><h1>IAM policy analyzer</h1><p>Inspect permissions, spot broad access, and compare policy changes. Your policy stays in this browser.</p></div>
+    <div class="workspace">
+      <section class="panel input">
+        <h2>Policy input</h2>
+        <div class="upload"><label for="upload">Upload IAM policy</label><input id="upload" type="file" accept=".json,application/json"></div>
+        <label for="policy">Policy JSON</label>
+        <textarea id="policy" spellcheck="false" placeholder='{"Version":"2012-10-17","Statement":[…]}'></textarea>
+        <div class="buttons"><button id="analyze" class="primary">Analyze policy</button><button id="sample">Load example</button></div>
+        <p id="status" role="status"></p>
+      </section>
+      <div class="results">
+        <section class="panel overview">
+          <div><h2>Risk overview</h2><p id="overview">Analyze a policy to see its risk score.</p></div>
+          <div class="score"><strong id="score">—</strong><span>/ 100</span></div>
+          <div id="metrics" class="metrics" hidden></div>
+        </section>
+        <section class="panel">
+          <h2>Permission graph</h2>
+          <p>Explore the principal, action, and resource scope of each statement.</p>
+          <div id="graph"></div>
+          <p class="note">Graph and score describe the submitted statements. AWS evaluates effective access using request context and applicable policies, including explicit denies.</p>
+        </section>
+        <section class="panel"><h2>Findings &amp; recommendations</h2><div id="findings"><p>Findings appear after analysis.</p></div></section>
+        <section class="panel">
+          <h2>Compare policies</h2>
+          <p>Use the analyzed policy as the baseline and load or paste a revised policy.</p>
+          <label for="revised-file">Upload revised policy</label><input id="revised-file" type="file" accept=".json,application/json">
+          <label for="revised">Revised policy JSON</label><textarea id="revised" spellcheck="false" placeholder="Paste revised policy JSON"></textarea>
+          <button id="compare">Compare policies</button><p id="compare-status" role="status"></p><div id="comparison"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

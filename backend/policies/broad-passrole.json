@@ -1,0 +1,8 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "StorageAccess", "Effect": "Allow", "Action": "s3:Get*", "Resource": "*" },
+    { "Sid": "DelegateRole", "Effect": "Allow", "Action": "iam:PassRole", "Resource": "*" },
+    { "Sid": "ProtectArchive", "Effect": "Deny", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::example-archive/*" }
+  ]
+}

@@ -1,0 +1,30 @@
+name: IAM policy checks
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test
+      - name: Gate IAM policies at risk score 50
+        shell: bash
+        run: |
+          shopt -s globstar nullglob
+          policies=(policies/**/*.json)
+          if (( ${#policies[@]} == 0 )); then
+            echo 'No IAM policies found under policies/.'
+            exit 1
+          fi
+          for policy in "${policies[@]}"; do
+            echo "Analyzing $policy"
+            node cli.cjs "$policy" --fail-at 50
+          done

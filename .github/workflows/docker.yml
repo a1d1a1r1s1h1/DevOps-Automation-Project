@@ -1,0 +1,32 @@
+name: Docker images
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Test the Flask backend
+        run: |
+          pip install -r backend/requirements.txt pytest
+          pytest -q backend/tests
+      - name: Build the frontend image
+        run: docker build -t accesslens-frontend:ci .
+      - name: Build the backend image
+        run: docker build -t accesslens-backend:ci ./backend
+      - name: Smoke-test both containers
+        run: |
+          docker run -d --name frontend -p 8080:80 accesslens-frontend:ci
+          docker run -d --name backend -p 5000:5000 accesslens-backend:ci
+          sleep 3
+          curl -fsS http://localhost:8080/ | grep -q AccessLens
+          curl -fsS http://localhost:8080/engine.js > /dev/null
+          curl -fsS http://localhost:5000/health

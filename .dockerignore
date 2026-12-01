@@ -1,0 +1,15 @@
+# The frontend image only needs the static web app:
+# index.html, style.css, catalog.js, engine.js, ui.js
+.git
+.github
+backend
+k8s
+docs
+scripts
+policies
+cli.cjs
+*.test.cjs
+*.md
+Dockerfile
+.dockerignore
+.gitignore
