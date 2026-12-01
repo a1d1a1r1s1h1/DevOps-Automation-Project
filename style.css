@@ -170,3 +170,35 @@ footer .bar { padding: 22px 0 30px; }
   .graph { grid-template-columns: 1fr; gap: 10px; }
   .node::after, .node::before { display: none; }
 }
+
+/* Aurora: dark glass with vivid gradient light */
+:root {
+  color-scheme: dark;
+  --bg: #060913;
+  --bg-accent: radial-gradient(700px 420px at 80% 5%, rgba(124, 58, 237, .35), transparent 65%), radial-gradient(640px 400px at 10% 25%, rgba(6, 182, 212, .25), transparent 65%), radial-gradient(800px 500px at 50% 110%, rgba(236, 72, 153, .18), transparent 60%);
+  --panel: rgba(255, 255, 255, .045);
+  --panel-soft: rgba(255, 255, 255, .035);
+  --line: rgba(255, 255, 255, .09);
+  --line-strong: rgba(255, 255, 255, .18);
+  --text: #f1f5ff;
+  --muted: #a3adc8;
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, .14);
+  --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+  --code-bg: rgba(2, 6, 23, .7); --code-text: #dbe4ff;
+  --shadow: 0 20px 50px -24px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --radius: 20px;
+}
+.panel { backdrop-filter: blur(18px) saturate(140%); }
+header { background: rgba(6, 9, 19, .55); }
+.mark { background: conic-gradient(from 200deg, #7c3aed, #06b6d4, #ec4899, #7c3aed); box-shadow: 0 0 24px rgba(124, 58, 237, .6); }
+.hl { background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6); -webkit-background-clip: text; background-clip: text; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); }
+.chips li { background: rgba(255, 255, 255, .06); box-shadow: none; }
+button.primary { background: linear-gradient(135deg, #7c3aed, #06b6d4); box-shadow: 0 10px 30px -10px rgba(124, 58, 237, .8); }
+button.primary:hover { background: linear-gradient(135deg, #8b5cf6, #22d3ee); }
+.score { box-shadow: 0 0 40px -6px color-mix(in srgb, var(--ring) 60%, transparent); background: radial-gradient(closest-side, #0b1022 80%, transparent 81%), conic-gradient(var(--ring) calc(var(--score) * 1%), rgba(255,255,255,.08) 0); }
+.step { background: linear-gradient(135deg, #7c3aed, #06b6d4); color: #fff; }
+.node[aria-pressed=true] { box-shadow: 0 0 0 1px var(--accent), 0 0 24px -6px var(--accent); }
+.finding { background: rgba(255, 255, 255, .03); }
