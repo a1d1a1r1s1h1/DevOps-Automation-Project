@@ -60,15 +60,29 @@ function analyze() {
   try {
     baseline = AccessLens.analyze($('policy').value);
     const { score, findings, statements, allowed } = baseline;
+    const level = score >= 75 ? 'high' : score >= 40 ? 'elevated' : score ? 'low' : 'none';
     $('score').textContent = score;
-    $('score').parentElement.classList.toggle('high', score >= 50);
-    $('overview').textContent = score >= 75 ? 'High risk' : score >= 40 ? 'Elevated risk' : score ? 'Low risk' : 'No weighted findings';
-    $('metrics').textContent = count(statements.length) + ' statements · ' + count(allowed.length) + ' action names in Allow statements · ' + count(findings.length) + ' findings';
+    $('score').parentElement.style.setProperty('--score', score);
+    $('score').parentElement.dataset.level = level;
+    $('overview').dataset.level = level;
+    $('overview').textContent = { high: 'High risk', elevated: 'Elevated risk', low: 'Low risk', none: 'No weighted findings' }[level];
+    $('metrics').replaceChildren(...[
+      [statements.length, 'Statements'],
+      [allowed.length, 'Allowed action names'],
+      [findings.length, 'Findings'],
+    ].map(([value, name]) => {
+      const tile = element('div', undefined, 'stat');
+      tile.append(element('strong', count(value)), element('span', name));
+      return tile;
+    }));
     $('metrics').hidden = false;
     graph(baseline);
-    $('findings').replaceChildren(...findings.map(finding => {
-      const row = element('article', undefined, 'finding');
-      row.append(element('small', statements[finding.index].sid + ' · ' + (finding.weight ? finding.weight + ' points' : 'Catalog notice')));
+    $('findings').replaceChildren(...[...findings].sort((a, b) => b.weight - a.weight).map(finding => {
+      const severity = finding.weight >= 45 ? 'critical' : finding.weight >= 30 ? 'high' : finding.weight >= 15 ? 'medium' : finding.weight ? 'low' : 'info';
+      const row = element('article', undefined, 'finding ' + severity);
+      const meta = element('div', undefined, 'meta');
+      meta.append(element('span', severity, 'badge'), element('small', statements[finding.index].sid + ' · ' + (finding.weight ? finding.weight + ' points' : 'Catalog notice')));
+      row.append(meta);
       row.append(element('strong', finding.title), element('p', finding.recommendation));
       return row;
     }));
@@ -77,6 +91,9 @@ function analyze() {
   } catch (error) {
     baseline = undefined;
     $('score').textContent = '—';
+    $('score').parentElement.style.setProperty('--score', 0);
+    delete $('score').parentElement.dataset.level;
+    delete $('overview').dataset.level;
     $('overview').textContent = 'Analyze a policy to see its risk score.';
     $('metrics').hidden = true;
     $('graph').replaceChildren();

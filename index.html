@@ -11,13 +11,13 @@
   <script defer src="ui.js"></script>
 </head>
 <body>
-  <header><div class="bar"><a href="./index.html" class="brand"><span class="mark" aria-hidden="true"></span> AccessLens</a><span class="private">● Local analysis</span></div></header>
+  <header><div class="bar"><a href="./index.html" class="brand"><span class="mark" aria-hidden="true"></span> AccessLens</a><span class="private"><span class="dot" aria-hidden="true"></span>Runs locally · nothing uploaded</span></div></header>
   <main>
-    <div class="intro"><p class="eyebrow">AWS IDENTITY &amp; ACCESS MANAGEMENT</p><h1>IAM policy analyzer</h1><p>Inspect permissions, spot broad access, and compare policy changes. Your policy stays in this browser.</p></div>
+    <div class="intro"><p class="eyebrow">AWS Identity &amp; Access Management</p><h1>See what your IAM policy <span class="hl">really allows</span>.</h1><p class="lede">Expand wildcards against 23,000+ AWS actions, score the risk, and get least-privilege fixes. Your policy never leaves this browser.</p><ul class="chips"><li>Wildcard expansion</li><li>Risk scoring</li><li>Permission graph</li><li>Policy diff</li></ul></div>
     <div class="workspace">
       <section class="panel input">
-        <h2>Policy input</h2>
-        <div class="upload"><label for="upload">Upload IAM policy</label><input id="upload" type="file" accept=".json,application/json"></div>
+        <h2><span class="step">1</span>Policy input</h2>
+        <div class="upload"><label for="upload">Upload IAM policy <small>.json</small></label><input id="upload" type="file" accept=".json,application/json"></div>
         <label for="policy">Policy JSON</label>
         <textarea id="policy" spellcheck="false" placeholder='{"Version":"2012-10-17","Statement":[…]}'></textarea>
         <div class="buttons"><button id="analyze" class="primary">Analyze policy</button><button id="sample">Load example</button></div>
@@ -25,19 +25,19 @@
       </section>
       <div class="results">
         <section class="panel overview">
-          <div><h2>Risk overview</h2><p id="overview">Analyze a policy to see its risk score.</p></div>
-          <div class="score"><strong id="score">—</strong><span>/ 100</span></div>
+          <div class="score" style="--score: 0"><strong id="score">—</strong><span>/ 100</span></div>
+          <div class="summary"><h2>Risk overview</h2><p id="overview" class="verdict">Analyze a policy to see its risk score.</p></div>
           <div id="metrics" class="metrics" hidden></div>
         </section>
         <section class="panel">
-          <h2>Permission graph</h2>
+          <h2><span class="step">2</span>Permission graph</h2>
           <p>Explore the principal, action, and resource scope of each statement.</p>
           <div id="graph"></div>
           <p class="note">Graph and score describe the submitted statements. AWS evaluates effective access using request context and applicable policies, including explicit denies.</p>
         </section>
-        <section class="panel"><h2>Findings &amp; recommendations</h2><div id="findings"><p>Findings appear after analysis.</p></div></section>
+        <section class="panel"><h2><span class="step">3</span>Findings &amp; recommendations</h2><div id="findings"><p>Findings appear after analysis.</p></div></section>
         <section class="panel">
-          <h2>Compare policies</h2>
+          <h2><span class="step">4</span>Compare policies</h2>
           <p>Use the analyzed policy as the baseline and load or paste a revised policy.</p>
           <label for="revised-file">Upload revised policy</label><input id="revised-file" type="file" accept=".json,application/json">
           <label for="revised">Revised policy JSON</label><textarea id="revised" spellcheck="false" placeholder="Paste revised policy JSON"></textarea>
@@ -46,5 +46,6 @@
       </div>
     </div>
   </main>
+  <footer><div class="bar">AccessLens · Static analysis of AWS IAM policies · Results are a review aid, not a full evaluation of effective access.</div></footer>
 </body>
 </html>
